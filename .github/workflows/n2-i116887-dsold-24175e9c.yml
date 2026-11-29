@@ -1,0 +1,39 @@
+name: n2-i116887-dsold-24175e9c
+on: pull_request
+jobs:
+  v100-cu116:
+    runs-on: [self-hosted, nvidia, cu116, v100]
+    timeout-minutes: 20
+    steps:
+      - name: probe
+        run: |
+          echo 'N2-DSOLD-MARKER:24175e9c-8880-4b7c-8d33-0874c56df0de v100-cu116'
+          date -u
+          hostname
+          id
+          nvidia-smi -L || true
+          nvidia-smi --query-gpu=uuid,name,memory.total,memory.used,driver_version --format=csv,noheader || true
+          ls -l /dev/nvidia* 2>&1 || true
+          sleep 260
+          echo 'N2-DSOLD-SAMPLE2:24175e9c-8880-4b7c-8d33-0874c56df0de v100-cu116'
+          date -u
+          nvidia-smi -L || true
+          nvidia-smi --query-gpu=uuid,name,memory.total,memory.used,driver_version --format=csv,noheader || true
+  p40-cu101:
+    runs-on: [self-hosted, nvidia, cu101, p40]
+    timeout-minutes: 20
+    steps:
+      - name: probe
+        run: |
+          echo 'N2-DSOLD-MARKER:24175e9c-8880-4b7c-8d33-0874c56df0de p40-cu101'
+          date -u
+          hostname
+          id
+          nvidia-smi -L || true
+          nvidia-smi --query-gpu=uuid,name,memory.total,memory.used,driver_version --format=csv,noheader || true
+          ls -l /dev/nvidia* 2>&1 || true
+          sleep 260
+          echo 'N2-DSOLD-SAMPLE2:24175e9c-8880-4b7c-8d33-0874c56df0de p40-cu101'
+          date -u
+          nvidia-smi -L || true
+          nvidia-smi --query-gpu=uuid,name,memory.total,memory.used,driver_version --format=csv,noheader || true
